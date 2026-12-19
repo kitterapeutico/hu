@@ -212,12 +212,12 @@ const SEC_ACCENT={clinica:"teal",primeros:"blue",herramientas:"orange",intervenc
 function gridClass(sec){return {clinica:"grid-tema",primeros:"grid-pp",herramientas:"grid-tool",intervenciones:"grid-tech",formacion:"grid-book",kitinfantil:"grid-kid"}[sec]||"grid-tema"}
 function accentBar(sec){return (COLORS[SEC_ACCENT[sec]]||COLORS.teal).bar}
 const SECTIONS=[
-  {id:"clinica",label:"Anyagok témák szerint",title:"Klinikum",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
+  {id:"clinica",label:"Anyagok témák szerint",title:"Klinikai témák",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
   {id:"primeros",label:"Első lépések",title:"Első lépések",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>'},
   {id:"herramientas",label:"Eszközök az üléshez",title:"Eszközök",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h11l3 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 8h6M8 12h8M8 16h5"/></svg>'},
   {id:"intervenciones",label:"Intervenciók",title:"Intervenciók",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'}
 ];
-const SEC_META={clinica:{label:"Anyagok témák szerint",title:"Klinikum"},primeros:{label:"Első lépések",title:"Első lépések"},herramientas:{label:"Eszközök az üléshez",title:"Eszközök"},intervenciones:{label:"Intervenciók",title:"Intervenciók"}};
+const SEC_META={clinica:{label:"Anyagok témák szerint",title:"Klinikai témák"},primeros:{label:"Első lépések",title:"Első lépések"},herramientas:{label:"Eszközök az üléshez",title:"Eszközök"},intervenciones:{label:"Intervenciók",title:"Intervenciók"}};
 function nr(n,uno,varios,muchos){if(n===1)return "1 "+uno;if(muchos){const a=n%10,b=n%100;return n+" "+((a>=2&&a<=4&&!(b>=12&&b<=14))?varios:muchos)}return n+" "+varios}
 function liso(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 const CAT=window.CATALOG||{folders:[],files:[]};
@@ -243,7 +243,7 @@ let view=(sectionsWithContent()[0]||SECTIONS[0]).id, curFolder=null, searchTerm=
 function renderNav(){
   const nav=document.getElementById("nav");nav.innerHTML="";
   const secs=sectionsWithContent();
-  if(secs.length){const l=document.createElement("div");l.className="nav-lbl";l.textContent="Biblioteca";nav.appendChild(l)}
+  if(secs.length){const l=document.createElement("div");l.className="nav-lbl";l.textContent="Könyvtár";nav.appendChild(l)}
   secs.forEach(s=>{
     const b=document.createElement("button");
     const active=(view===s.id)||(view==="folder"&&folderSection()===s.id);
@@ -267,7 +267,7 @@ function render(){
 
   const kitHasContent=topFolders("kitinfantil").length>0||filesOf("kitinfantil").length>0;
   if(view==="kitinfantil"&&!kitHasContent){
-    document.getElementById("crumb").textContent="Biblioteca";
+    document.getElementById("crumb").textContent="Könyvtár";
     document.getElementById("titleText").innerHTML='<span class="bemoji">🧸</span> Kit infantil';
     document.getElementById("counts").textContent="Próxima actualización";
     document.getElementById("toolbar").style.display="none";
